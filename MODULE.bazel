@@ -1,0 +1,27 @@
+module(name = "turbine-bug-repro")
+
+bazel_dep(name = "contrib_rules_jvm", version = "0.28.0")
+bazel_dep(name = "rules_jvm_external", version = "6.7")
+bazel_dep(name = "rules_java", version = "8.15.2")
+
+maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
+maven.install(
+    name = "tbrm",
+    artifacts = [
+        "com.google.guava:guava:31.1-jre",
+        "org.apache.logging.log4j:log4j-core:2.17.2",
+        "org.apache.logging.log4j:log4j-api:2.17.2",
+        "org.apache.logging.log4j:log4j-appserver:2.17.2",
+        "org.immutables:gson:2.10.1",
+        "org.immutables:value:2.10.1",
+        "org.immutables:value-annotations:2.10.1",
+        "org.immutables:value-processor:2.10.1",
+    ],
+    fetch_sources = True,
+    lock_file = "@turbine-bug-repro//:maven_install.json",
+    repositories = [
+        "https://repo1.maven.org/maven2",
+    ],
+)
+use_repo(maven, "tbrm", "unpinned_tbrm")
+    
